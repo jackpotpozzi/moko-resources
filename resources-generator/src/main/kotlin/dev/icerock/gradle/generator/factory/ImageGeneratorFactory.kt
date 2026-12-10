@@ -13,6 +13,7 @@ import dev.icerock.gradle.generator.platform.js.JsFilePathMode
 import dev.icerock.gradle.generator.resources.NOPResourceGenerator
 import dev.icerock.gradle.generator.resources.image.AndroidImageResourceGenerator
 import dev.icerock.gradle.generator.resources.image.AppleImageResourceGenerator
+import dev.icerock.gradle.generator.resources.image.DesktopNativeImageResourceGenerator
 import dev.icerock.gradle.generator.resources.image.ImageResourceGenerator
 import dev.icerock.gradle.generator.resources.image.JsImageResourceGenerator
 import dev.icerock.gradle.generator.resources.image.JvmImageResourceGenerator
@@ -68,6 +69,11 @@ internal class ImageGeneratorFactory(
             createApple = {
                 AppleImageResourceGenerator(
                     assetsGenerationDir = outputAssetsDir
+                )
+            },
+            createDesktopNative = {
+                DesktopNativeImageResourceGenerator(
+                    resourcesGenerationDir = outputResourcesDir
                 )
             },
             createJvm = {

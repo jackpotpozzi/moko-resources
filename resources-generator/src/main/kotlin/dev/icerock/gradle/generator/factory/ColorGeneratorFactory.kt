@@ -13,6 +13,7 @@ import dev.icerock.gradle.generator.resources.NOPResourceGenerator
 import dev.icerock.gradle.generator.resources.color.AndroidColorResourceGenerator
 import dev.icerock.gradle.generator.resources.color.AppleColorResourceGenerator
 import dev.icerock.gradle.generator.resources.color.ColorResourceGenerator
+import dev.icerock.gradle.generator.resources.color.DesktopNativeColorResourceGenerator
 import dev.icerock.gradle.generator.resources.color.JsColorResourceGenerator
 import dev.icerock.gradle.generator.resources.color.JvmColorResourceGenerator
 import dev.icerock.gradle.metadata.container.ResourceType
@@ -63,6 +64,9 @@ internal class ColorGeneratorFactory(
                 AppleColorResourceGenerator(
                     assetsGenerationDir = outputAssetsDir
                 )
+            },
+            createDesktopNative = {
+                DesktopNativeColorResourceGenerator()
             },
             createJvm = {
                 JvmColorResourceGenerator()

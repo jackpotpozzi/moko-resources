@@ -7,7 +7,11 @@
 package dev.icerock.gradle.utils
 
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
+import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.target.KonanTarget
+
+internal val Family.isDesktopNativeFamily: Boolean
+    get() = this == Family.MINGW || this == Family.LINUX
 
 @Suppress("LongParameterList")
 internal fun <T> createByPlatform(
@@ -16,6 +20,7 @@ internal fun <T> createByPlatform(
     createCommon: () -> T,
     createAndroid: () -> T,
     createApple: () -> T,
+    createDesktopNative: () -> T,
     createJvm: () -> T,
     createJs: () -> T,
     createWasm: () -> T,
@@ -25,23 +30,14 @@ internal fun <T> createByPlatform(
         KotlinPlatformType.jvm -> createJvm()
         KotlinPlatformType.androidJvm -> createAndroid()
         KotlinPlatformType.js -> createJs()
-        KotlinPlatformType.native -> when (konanTarget()) {
-            KonanTarget.IOS_ARM64,
-            KonanTarget.IOS_SIMULATOR_ARM64,
-            KonanTarget.IOS_X64,
+        KotlinPlatformType.native -> when (konanTarget().family) {
+            Family.IOS,
+            Family.OSX,
+            Family.TVOS,
+            Family.WATCHOS -> createApple()
 
-            KonanTarget.MACOS_ARM64,
-            KonanTarget.MACOS_X64,
-
-            KonanTarget.TVOS_ARM64,
-            KonanTarget.TVOS_SIMULATOR_ARM64,
-            KonanTarget.TVOS_X64,
-
-            KonanTarget.WATCHOS_ARM32,
-            KonanTarget.WATCHOS_ARM64,
-            KonanTarget.WATCHOS_DEVICE_ARM64,
-            KonanTarget.WATCHOS_SIMULATOR_ARM64,
-            KonanTarget.WATCHOS_X64 -> createApple()
+            Family.MINGW,
+            Family.LINUX -> createDesktopNative()
 
             else -> error("${konanTarget()} not supported by moko-resources now")
         }

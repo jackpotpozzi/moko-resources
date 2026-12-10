@@ -23,7 +23,7 @@ internal val KotlinNativeLink.klibs: FileCollection
             val library: FileCollection = getIntermediateLibrary.invoke(this) as FileCollection
 
             libs.plus(library)
-        } catch (@Suppress("SwallowedException") exc: NoSuchMethodException) {
+        } catch (@Suppress("SwallowedException", "TooGenericExceptionCaught") exc: Exception) {
             libraries.plus(sources)
         }
     }

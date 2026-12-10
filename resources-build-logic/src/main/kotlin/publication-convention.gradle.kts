@@ -8,6 +8,21 @@ plugins {
     id("org.gradle.maven-publish")
 }
 
+val localM2Dir: String? = providers.gradleProperty("localM2Repo").orNull
+    ?: System.getenv("LOCAL_M2")
+    ?: System.getenv("COMPOSE_NATIVE_LOCAL_REPO")
+
+if (!localM2Dir.isNullOrBlank()) {
+    publishing {
+        repositories {
+            maven {
+                name = "localM2"
+                url = uri(file(localM2Dir))
+            }
+        }
+    }
+}
+
 publishing {
     publications.withType<MavenPublication> {
         // Provide artifacts information requited by Maven Central

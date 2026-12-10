@@ -4,11 +4,34 @@
 
 package dev.icerock.gradle.utils
 
+import java.io.BufferedOutputStream
 import java.io.File
+import java.io.FileOutputStream
 import java.io.InputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipException
 import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+internal fun zipDirectory(sourceDir: File, targetZip: File) {
+    targetZip.parentFile?.mkdirs()
+    ZipOutputStream(BufferedOutputStream(FileOutputStream(targetZip))).use { zos ->
+        sourceDir.walkTopDown()
+            .filter { it != sourceDir }
+            .sortedBy { it.relativeTo(sourceDir).invariantSeparatorsPath }
+            .forEach { file ->
+                val relativePath = file.relativeTo(sourceDir).invariantSeparatorsPath
+                if (file.isDirectory) {
+                    zos.putNextEntry(ZipEntry("$relativePath/"))
+                    zos.closeEntry()
+                } else {
+                    zos.putNextEntry(ZipEntry(relativePath))
+                    file.inputStream().use { input -> input.copyTo(zos) }
+                    zos.closeEntry()
+                }
+            }
+    }
+}
 
 internal fun unzipTo(outputDirectory: File, zipFile: File) {
     ZipFile(zipFile).use { zip ->

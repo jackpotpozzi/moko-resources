@@ -199,6 +199,9 @@ abstract class GenerateMultiplatformResourcesTask : DefaultTask() {
                     bundleIdentifier = appleBundleIdentifier.get()
                 )
             },
+            createDesktopNative = {
+                NOPContainerGenerator()
+            },
             createJvm = {
                 JvmContainerGenerator()
             },

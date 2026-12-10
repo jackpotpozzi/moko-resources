@@ -14,6 +14,7 @@ import dev.icerock.gradle.generator.resources.NOPResourceGenerator
 import dev.icerock.gradle.generator.resources.asset.AndroidAssetResourceGenerator
 import dev.icerock.gradle.generator.resources.asset.AppleAssetResourceGenerator
 import dev.icerock.gradle.generator.resources.asset.AssetResourceGenerator
+import dev.icerock.gradle.generator.resources.asset.DesktopNativeAssetResourceGenerator
 import dev.icerock.gradle.generator.resources.asset.JsAssetResourceGenerator
 import dev.icerock.gradle.generator.resources.asset.JvmAssetResourceGenerator
 import dev.icerock.gradle.metadata.container.ResourceType
@@ -71,6 +72,11 @@ internal class AssetGeneratorFactory(
             },
             createApple = {
                 AppleAssetResourceGenerator(
+                    resourcesGenerationDir = outputResourcesDir
+                )
+            },
+            createDesktopNative = {
+                DesktopNativeAssetResourceGenerator(
                     resourcesGenerationDir = outputResourcesDir
                 )
             },

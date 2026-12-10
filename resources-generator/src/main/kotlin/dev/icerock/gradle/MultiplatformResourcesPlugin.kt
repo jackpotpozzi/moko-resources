@@ -17,11 +17,14 @@ import dev.icerock.gradle.generator.platform.apple.setupAppleKLibResources
 import dev.icerock.gradle.generator.platform.apple.setupExecutableResources
 import dev.icerock.gradle.generator.platform.apple.setupFatFrameworkTasks
 import dev.icerock.gradle.generator.platform.apple.setupFrameworkResources
+import dev.icerock.gradle.generator.platform.desktopnative.setupDesktopNativeExecutableResources
+import dev.icerock.gradle.generator.platform.desktopnative.setupDesktopNativeKLibResources
 import dev.icerock.gradle.generator.platform.js.setupJsKLibResources
 import dev.icerock.gradle.generator.platform.js.setupJsResourcesWithLinkTask
 import dev.icerock.gradle.tasks.GenerateMultiplatformResourcesTask
 import dev.icerock.gradle.utils.enableAndroidResources
 import dev.icerock.gradle.utils.hasMinimalVersion
+import dev.icerock.gradle.utils.isDesktopNativeFamily
 import dev.icerock.gradle.utils.kotlinSourceSetsObservable
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -100,8 +103,19 @@ open class MultiplatformResourcesPlugin : Plugin<Project> {
 
         kmpExtension.targets.configureEach { target ->
             if (target is KotlinNativeTarget) {
-                setupExecutableResources(target = target)
-                setupFrameworkResources(target = target)
+                when {
+                    target.konanTarget.family.isAppleFamily -> {
+                        setupExecutableResources(target = target)
+                        setupFrameworkResources(target = target)
+                    }
+
+                    target.konanTarget.family.isDesktopNativeFamily -> {
+                        setupDesktopNativeExecutableResources(
+                            target = target,
+                            mrExtension = mrExtension
+                        )
+                    }
+                }
             }
 
             if (target is KotlinJsIrTarget) {
@@ -175,6 +189,22 @@ open class MultiplatformResourcesPlugin : Plugin<Project> {
                                 iosLocalizationRegion = mrExtension.iosBaseLocalizationRegion,
                                 iosMinimalDeploymentTarget = mrExtension.iosMinimalDeploymentTarget,
                                 appleBundleIdentifier = appleIdentifier
+                            )
+                        }
+                    }
+
+                    if (target is KotlinNativeTarget && target.konanTarget.family.isDesktopNativeFamily) {
+                        compilation.compileTaskProvider.configure { compileTask: KotlinCompilationTask<*> ->
+                            compileTask as KotlinNativeCompile
+
+                            setupDesktopNativeKLibResources(
+                                compileTask = compileTask,
+                                assetsDirectory = genTaskProvider.flatMap {
+                                    it.outputAssetsDir.asFile
+                                },
+                                resourcesGenerationDir = genTaskProvider.flatMap {
+                                    it.outputResourcesDir.asFile
+                                }
                             )
                         }
                     }

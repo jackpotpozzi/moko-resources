@@ -13,6 +13,7 @@ import dev.icerock.gradle.generator.platform.js.JsFilePathMode
 import dev.icerock.gradle.generator.resources.NOPResourceGenerator
 import dev.icerock.gradle.generator.resources.font.AndroidFontResourceGenerator
 import dev.icerock.gradle.generator.resources.font.AppleFontResourceGenerator
+import dev.icerock.gradle.generator.resources.font.DesktopNativeFontResourceGenerator
 import dev.icerock.gradle.generator.resources.font.FontResourceGenerator
 import dev.icerock.gradle.generator.resources.font.JsFontResourceGenerator
 import dev.icerock.gradle.generator.resources.font.JvmFontResourceGenerator
@@ -61,6 +62,11 @@ internal class FontGeneratorFactory(
             },
             createApple = {
                 AppleFontResourceGenerator(
+                    resourcesGenerationDir = outputResourcesDir
+                )
+            },
+            createDesktopNative = {
+                DesktopNativeFontResourceGenerator(
                     resourcesGenerationDir = outputResourcesDir
                 )
             },

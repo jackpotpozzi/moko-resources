@@ -13,6 +13,7 @@ import dev.icerock.gradle.generator.platform.js.JsFilePathMode
 import dev.icerock.gradle.generator.resources.NOPResourceGenerator
 import dev.icerock.gradle.generator.resources.string.AndroidStringResourceGenerator
 import dev.icerock.gradle.generator.resources.string.AppleStringResourceGenerator
+import dev.icerock.gradle.generator.resources.string.DesktopNativeStringResourceGenerator
 import dev.icerock.gradle.generator.resources.string.JsStringResourceGenerator
 import dev.icerock.gradle.generator.resources.string.JvmStringResourceGenerator
 import dev.icerock.gradle.generator.resources.string.StringResourceGenerator
@@ -69,6 +70,9 @@ internal class StringGeneratorFactory(
                     baseLocalizationRegion = iosBaseLocalizationRegion(),
                     resourcesGenerationDir = outputResourcesDir
                 )
+            },
+            createDesktopNative = {
+                DesktopNativeStringResourceGenerator()
             },
             createJvm = {
                 JvmStringResourceGenerator(

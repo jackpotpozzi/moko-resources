@@ -13,6 +13,7 @@ import dev.icerock.gradle.generator.platform.js.JsFilePathMode
 import dev.icerock.gradle.generator.resources.NOPResourceGenerator
 import dev.icerock.gradle.generator.resources.plural.AndroidPluralResourceGenerator
 import dev.icerock.gradle.generator.resources.plural.ApplePluralResourceGenerator
+import dev.icerock.gradle.generator.resources.plural.DesktopNativePluralResourceGenerator
 import dev.icerock.gradle.generator.resources.plural.JsPluralResourceGenerator
 import dev.icerock.gradle.generator.resources.plural.JvmPluralResourceGenerator
 import dev.icerock.gradle.generator.resources.plural.PluralResourceGenerator
@@ -69,6 +70,9 @@ internal class PluralGeneratorFactory(
                     baseLocalizationRegion = iosBaseLocalizationRegion(),
                     resourcesGenerationDir = outputResourcesDir
                 )
+            },
+            createDesktopNative = {
+                DesktopNativePluralResourceGenerator()
             },
             createJvm = {
                 JvmPluralResourceGenerator(

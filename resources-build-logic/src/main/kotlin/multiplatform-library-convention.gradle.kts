@@ -23,6 +23,9 @@ kotlin {
     iosSimulatorArm64()
     macosX64()
     macosArm64()
+    mingwX64()
+    linuxX64()
+    linuxArm64()
     js {
         browser()
         useCommonJs()
@@ -77,6 +80,25 @@ kotlin {
             macosX64Main.dependsOn(this)
         }
 
+        val nativeDesktopMain by creating {
+            dependsOn(commonMain)
+        }
+        val mingwMain by creating {
+            dependsOn(nativeDesktopMain)
+        }
+        val mingwX64Main by getting {
+            dependsOn(mingwMain)
+        }
+        val linuxMain by creating {
+            dependsOn(nativeDesktopMain)
+        }
+        val linuxX64Main by getting {
+            dependsOn(linuxMain)
+        }
+        val linuxArm64Main by getting {
+            dependsOn(linuxMain)
+        }
+
         val commonJsMain = create("commonJsMain") {
             dependsOn(commonMain)
         }
@@ -96,6 +118,25 @@ kotlin {
             macosArm64Test.dependsOn(this)
             macosX64Test.dependsOn(this)
         }
+
+        val nativeDesktopTest by creating {
+            dependsOn(commonTest)
+        }
+        val mingwTest by creating {
+            dependsOn(nativeDesktopTest)
+        }
+        val mingwX64Test by getting {
+            dependsOn(mingwTest)
+        }
+        val linuxTest by creating {
+            dependsOn(nativeDesktopTest)
+        }
+        val linuxX64Test by getting {
+            dependsOn(linuxTest)
+        }
+        val linuxArm64Test by getting {
+            dependsOn(linuxTest)
+        }
         
         val jsTest by getting {
             dependsOn(commonTest)
@@ -105,8 +146,17 @@ kotlin {
             dependsOn(commonTest)
         }
     }
+}
 
-    jvmToolchain(11)
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>().configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+    }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    sourceCompatibility = JavaVersion.VERSION_11.toString()
+    targetCompatibility = JavaVersion.VERSION_11.toString()
 }
 
 tasks.withType<AbstractTestTask> {

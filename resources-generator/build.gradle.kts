@@ -32,6 +32,8 @@ dependencies {
     implementation(libs.commonsCodec)
 
     testImplementation(kotlin("test-junit"))
+    testImplementation(gradleTestKit())
+    testImplementation(libs.pluginKotlinGradlePlugin)
 }
 
 java {
@@ -40,10 +42,6 @@ java {
 
     withJavadocJar()
     withSourcesJar()
-}
-
-kotlin {
-    jvmToolchain(11)
 }
 
 tasks.withType<KotlinJvmCompile>().configureEach {
@@ -67,4 +65,20 @@ gradlePlugin {
 
     website.set("https://github.com/icerockdev/moko-resources")
     vcsUrl.set("https://github.com/icerockdev/moko-resources")
+}
+
+val testPluginRepoDir = layout.buildDirectory.dir("test-plugin-repo")
+publishing {
+    repositories {
+        maven {
+            name = "testPluginRepo"
+            url = uri(testPluginRepoDir)
+        }
+    }
+}
+
+tasks.named<Test>("test") {
+    dependsOn("publishAllPublicationsToTestPluginRepoRepository")
+    systemProperty("moko.testPluginRepo", testPluginRepoDir.get().asFile.absolutePath)
+    systemProperty("moko.pluginVersion", version.toString())
 }

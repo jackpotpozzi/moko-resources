@@ -4,6 +4,7 @@
 
 import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
+import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.kotlin.konan.target.KonanTarget
 import java.util.Locale
 import java.util.Locale.getDefault
@@ -45,65 +46,67 @@ Bundle search logic:
 resources/src/appleMain/kotlin/dev/icerock/moko/resources/utils/NSBundleExt.kt
 */
 
-kotlin.targets
-    .withType<KotlinNativeTarget>()
-    .matching { it.konanTarget.family.isAppleFamily }
-    .configureEach {
-        val sdk: String = this.konanTarget.getAppleSdk()
-        val target: String = this.konanTarget.getClangTarget()
+if (HostManager.hostIsMac) {
+    kotlin.targets
+        .withType<KotlinNativeTarget>()
+        .matching { it.konanTarget.family.isAppleFamily }
+        .configureEach {
+            val sdk: String = this.konanTarget.getAppleSdk()
+            val target: String = this.konanTarget.getClangTarget()
 
-        val sdkPath: String = getSdkPath(sdk)
+            val sdkPath: String = getSdkPath(sdk)
 
-        val libsDir = layout.buildDirectory.dir("moko-resources/cinterop/$name").get().asFile
-        libsDir.mkdirs()
-        val sourceFile = File(projectDir, "src/appleMain/objective-c/MRResourcesBundle.m")
-        val objectFile = File(libsDir, "MRResourcesBundle.o")
-        val libFile = File(libsDir, "libMRResourcesBundle.a")
-        val kotlinTargetPostfix: String = this.name.replaceFirstChar { it.titlecase() }
+            val libsDir = layout.buildDirectory.dir("moko-resources/cinterop/$name").get().asFile
+            libsDir.mkdirs()
+            val sourceFile = File(projectDir, "src/appleMain/objective-c/MRResourcesBundle.m")
+            val objectFile = File(libsDir, "MRResourcesBundle.o")
+            val libFile = File(libsDir, "libMRResourcesBundle.a")
+            val kotlinTargetPostfix: String = this.name.replaceFirstChar { it.titlecase() }
 
-        val compileStaticLibrary = tasks.register("mokoBundleSearcherCompile$kotlinTargetPostfix", Exec::class) {
-            group = "moko-resources"
+            val compileStaticLibrary = tasks.register("mokoBundleSearcherCompile$kotlinTargetPostfix", Exec::class) {
+                group = "moko-resources"
 
-            commandLine = listOf(
-                "clang",
-                "-target",
-                target,
-                "-isysroot",
-                sdkPath,
-                "-c",
-                sourceFile.absolutePath,
-                "-o",
-                objectFile.absolutePath
-            )
-            outputs.file(objectFile.absolutePath)
-        }
-        val linkStaticLibrary = tasks.register("mokoBundleSearcherLink$kotlinTargetPostfix", Exec::class) {
-            group = "moko-resources"
+                commandLine = listOf(
+                    "clang",
+                    "-target",
+                    target,
+                    "-isysroot",
+                    sdkPath,
+                    "-c",
+                    sourceFile.absolutePath,
+                    "-o",
+                    objectFile.absolutePath
+                )
+                outputs.file(objectFile.absolutePath)
+            }
+            val linkStaticLibrary = tasks.register("mokoBundleSearcherLink$kotlinTargetPostfix", Exec::class) {
+                group = "moko-resources"
 
-            dependsOn(compileStaticLibrary)
+                dependsOn(compileStaticLibrary)
 
-            commandLine = listOf(
-                "ar",
-                "rcs",
-                libFile.absolutePath,
-                objectFile.absolutePath
-            )
-            outputs.file(libFile.absolutePath)
-        }
-
-        compilations.getByName(KotlinCompilation.MAIN_COMPILATION_NAME) {
-            val bundleSearcher by cinterops.creating {
-                defFile(project.file("src/appleMain/def/bundleSearcher.def"))
-
-                includeDirs("$projectDir/src/appleMain/objective-c")
-                extraOpts("-libraryPath", libsDir.absolutePath)
+                commandLine = listOf(
+                    "ar",
+                    "rcs",
+                    libFile.absolutePath,
+                    objectFile.absolutePath
+                )
+                outputs.file(libFile.absolutePath)
             }
 
-            tasks.named(bundleSearcher.interopProcessingTaskName).configure {
-                dependsOn(linkStaticLibrary)
+            compilations.getByName(KotlinCompilation.MAIN_COMPILATION_NAME) {
+                val bundleSearcher by cinterops.creating {
+                    defFile(project.file("src/appleMain/def/bundleSearcher.def"))
+
+                    includeDirs("$projectDir/src/appleMain/objective-c")
+                    extraOpts("-libraryPath", libsDir.absolutePath)
+                }
+
+                tasks.named(bundleSearcher.interopProcessingTaskName).configure {
+                    dependsOn(linkStaticLibrary)
+                }
             }
         }
-    }
+}
 
 fun KonanTarget.getAppleSdk(): String {
     return when (this) {
