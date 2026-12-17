@@ -24,8 +24,19 @@ class DesktopNativePluginFunctionalTest {
         runGenerationScenario(kotlinVersion = "2.4.20")
     }
 
-    private fun runGenerationScenario(kotlinVersion: String) {
-        val projectDir = Files.createTempDirectory("moko-desktop-native-testkit-$kotlinVersion").toFile()
+    @Test
+    fun generatesMingwX64AndLinuxX64ResourcesWithKotlin250() {
+        runGenerationScenario(kotlinVersion = "2.5.0")
+    }
+
+    @Test
+    fun generatesMingwX64AndLinuxX64ResourcesWithKotlin250OnGradle994() {
+        runGenerationScenario(kotlinVersion = "2.5.0", gradleVersion = "9.9.4")
+    }
+
+    private fun runGenerationScenario(kotlinVersion: String, gradleVersion: String? = null) {
+        val label = if (gradleVersion != null) "$kotlinVersion-gradle-$gradleVersion" else kotlinVersion
+        val projectDir = Files.createTempDirectory("moko-desktop-native-testkit-$label").toFile()
         val testPluginRepo = File(
             System.getProperty("moko.testPluginRepo")
                 ?: error("moko.testPluginRepo system property not set")
@@ -147,7 +158,7 @@ class DesktopNativePluginFunctionalTest {
             val assetsDir = File(projectDir, "src/commonMain/moko-resources/assets/meta").apply { mkdirs() }
             File(assetsDir, "info.json").writeText("{\"platform\":\"desktop-native\"}")
 
-            val result = GradleRunner.create()
+            val runner = GradleRunner.create()
                 .withProjectDir(projectDir)
                 .withArguments(
                     "generateMRcommonMain",
@@ -156,7 +167,10 @@ class DesktopNativePluginFunctionalTest {
                     "generateMRlinuxArm64Main",
                     "--stacktrace"
                 )
-                .build()
+            if (gradleVersion != null) {
+                runner.withGradleVersion(gradleVersion)
+            }
+            val result = runner.build()
 
             assertEquals(TaskOutcome.SUCCESS, result.task(":generateMRcommonMain")?.outcome)
             assertEquals(TaskOutcome.SUCCESS, result.task(":generateMRmingwX64Main")?.outcome)

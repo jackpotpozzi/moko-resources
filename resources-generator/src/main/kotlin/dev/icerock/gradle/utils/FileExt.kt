@@ -5,7 +5,6 @@
 package dev.icerock.gradle.utils
 
 import java.io.File
-import org.jetbrains.kotlin.konan.file.File as KonanFile
 
 internal val File.svg: Boolean
     get() =
@@ -18,5 +17,3 @@ internal val File.scale: String
 internal val File.nameWithoutScale: String
     get() =
         nameWithoutExtension.withoutScale
-
-internal fun File.toKonanFile(): KonanFile = KonanFile(this.path)

@@ -1,24 +1,21 @@
 [versions]
 # --- Runtime versions ---
-# Minimum compatibility baseline for library modules (resources, compose, etc.).
-# Allows users to use moko-resources WITHOUT forcing them to update their projects.
-kotlinVersion = "2.1.0"
-androidGradleVersion = "8.3.0"
+# Aligned with Kotlin 2.5.0 and AGP 8.13.2 (Gradle 8.14.9 build; Gradle 9.9.4 consumer compatible).
+kotlinVersion = "2.5.0"
+androidGradleVersion = "8.13.2"
 androidSdkCommonVersion = "31.13.2"
 
 # --- Plugin versions (Tooling only) ---
 # Used EXCLUSIVELY in the generator plugin module via 'compileOnly'.
-# We use current APIs (available in 8.13.2+) to ensure compatibility with
-# the widest range of AGP versions: from the minimum (8.3)
-# to the current (9.0+ at this time).
-pluginKotlinVersion = "2.3.20"
+# Last AGP 8 API (8.13.2): binary-compatible with AGP 8.8.2 through AGP 9.x runtimes.
+pluginKotlinVersion = "2.5.0"
 pluginAndroidGradleVersion = "8.13.2"
 
 
 # kotlinx
-kotlinxSerializationVersion = "1.6.1"
-kotlinxCoroutinesVersion = "1.9.0"
-kotlinxBrowserVersion = "0.3"
+kotlinxSerializationVersion = "1.13.0"
+kotlinxCoroutinesVersion = "1.11.0"
+kotlinxBrowserVersion = "0.6.1"
 
 # android
 androidAppCompatVersion = "1.6.1"
@@ -27,15 +24,15 @@ androidAppCompatVersion = "1.6.1"
 composeUiVersion = "1.7.1"
 
 # jetbrains compose
-composeJetbrainsVersion = "1.7.0"
+composeJetbrainsVersion = "1.13.0"
 
 # jvm
-apacheCommonsTextVersion = "1.10.0"
-kotlinPoetVersion = "1.13.1"
+apacheCommonsTextVersion = "1.15.0"
+kotlinPoetVersion = "2.5.0"
 detektVersion = "1.22.0"
-icu4jVersion = "73.1"
-commonsCodecVersion = "1.15"
-batikVersion = "1.17"
+icu4jVersion = "79.1"
+commonsCodecVersion = "1.23.0"
+batikVersion = "1.20"
 
 # moko
 mokoGraphicsVersion = "0.10.2"

@@ -7,12 +7,12 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
-    id("org.jetbrains.kotlin.jvm") version ("2.3.20")
+    id("org.jetbrains.kotlin.jvm") version ("2.5.0")
     id("detekt-convention")
     id("publication-convention")
     id("com.gradle.plugin-publish") version ("1.2.0")
     id("java-gradle-plugin")
-    kotlin("plugin.serialization") version ("2.3.20")
+    kotlin("plugin.serialization") version ("2.5.0")
     id("nexus-publication-convention")
 }
 
@@ -47,7 +47,8 @@ java {
 tasks.withType<KotlinJvmCompile>().configureEach {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_11)
-        languageVersion.set(KotlinVersion.fromVersion("2.0"))
+        languageVersion.set(KotlinVersion.fromVersion("2.2"))
+        apiVersion.set(KotlinVersion.fromVersion("2.2"))
     }
 }
 

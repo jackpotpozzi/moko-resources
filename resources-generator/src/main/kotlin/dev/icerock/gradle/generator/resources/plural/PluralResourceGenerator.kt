@@ -91,11 +91,12 @@ internal class PluralResourceGenerator(
         return resultMap
     }
 
-    private fun Document.findPluralNodes(): Sequence<Element> = sequence {
+    // Avoid coroutine-backed sequence {} so the plugin does not depend on Kotlin 2.2+ SpillingKt on Gradle 8.x.
+    private fun Document.findPluralNodes(): List<Element> = buildList {
         SOURCE_PLURAL_NODE_NAMES.forEach { elementName ->
             val pluralNodes: NodeList = getElementsByTagName(elementName)
             for (i: Int in 0 until pluralNodes.length) {
-                yield(pluralNodes.item(i) as Element)
+                add(pluralNodes.item(i) as Element)
             }
         }
     }

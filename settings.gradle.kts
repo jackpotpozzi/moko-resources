@@ -10,8 +10,6 @@ dependencyResolutionManagement {
     repositories {
         mavenCentral()
         google()
-
-        maven { url = uri("https://maven.pkg.jetbrains.space/public/p/compose/dev") }
     }
     versionCatalogs {
         create("moko") {

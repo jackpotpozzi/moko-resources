@@ -21,7 +21,6 @@ kotlin {
     iosX64()
     iosArm64()
     iosSimulatorArm64()
-    macosX64()
     macosArm64()
     mingwX64()
     linuxX64()
@@ -72,12 +71,10 @@ kotlin {
         }
 
         val macosArm64Main by getting
-        val macosX64Main by getting
 
         val macosMain by creating {
             dependsOn(commonMain)
             macosArm64Main.dependsOn(this)
-            macosX64Main.dependsOn(this)
         }
 
         val nativeDesktopMain by creating {
@@ -111,12 +108,10 @@ kotlin {
 
         val commonTest by getting
         val macosArm64Test by getting
-        val macosX64Test by getting
 
         val macosTest by creating {
             dependsOn(commonTest)
             macosArm64Test.dependsOn(this)
-            macosX64Test.dependsOn(this)
         }
 
         val nativeDesktopTest by creating {

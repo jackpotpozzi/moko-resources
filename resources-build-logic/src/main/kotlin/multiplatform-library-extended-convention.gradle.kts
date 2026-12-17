@@ -7,8 +7,6 @@ plugins {
 }
 
 kotlin {
-    watchosX64()
-    watchosArm32()
     watchosArm64()
     watchosDeviceArm64()
     watchosSimulatorArm64()
@@ -19,19 +17,13 @@ kotlin {
         val watchosMain by creating {
             dependsOn(commonMain)
         }
-        val watchosX64Main by getting {
-            dependsOn(watchosMain)
-        }
-        val watchosArm32Main by getting{
-            dependsOn(watchosMain)
-        }
-        val watchosArm64Main by getting{
+        val watchosArm64Main by getting {
             dependsOn(watchosMain)
         }
         val watchosDeviceArm64Main by getting {
             dependsOn(watchosMain)
         }
-        val watchosSimulatorArm64Main by getting{
+        val watchosSimulatorArm64Main by getting {
             dependsOn(watchosMain)
         }
     }
