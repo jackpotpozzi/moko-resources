@@ -8,10 +8,11 @@ import kotlinx.browser.window
 import kotlinx.coroutines.await
 import org.khronos.webgl.ArrayBuffer
 import org.khronos.webgl.Int8Array
+import org.w3c.fetch.RequestInit
 import org.w3c.fetch.Response
 
 internal actual suspend fun fetchByteArray(url: String): ByteArray {
-    val response: Response = window.fetch(url).await()
+    val response: Response = window.fetch(url, RequestInit()).await()
 
     if (response.ok.not()) {
         error("can't load data from $url : $response")
