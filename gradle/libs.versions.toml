@@ -24,7 +24,7 @@ androidAppCompatVersion = "1.6.1"
 composeUiVersion = "1.7.1"
 
 # jetbrains compose
-composeJetbrainsVersion = "1.13.0"
+composeJetbrainsVersion = "1.13.0-native2"
 
 # jvm
 apacheCommonsTextVersion = "1.15.0"

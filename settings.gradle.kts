@@ -8,6 +8,11 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 dependencyResolutionManagement {
     repositories {
+        val localRepo = System.getenv("COMPOSE_NATIVE_LOCAL_REPO")
+            ?: System.getenv("LOCAL_M2")
+        if (!localRepo.isNullOrBlank()) {
+            maven { url = uri(file(localRepo)) }
+        }
         mavenCentral()
         google()
     }
